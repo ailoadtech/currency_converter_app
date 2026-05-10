@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Capacitor / Native platforms
+android/.gradle/
+android/.idea/
+android/captures/
+android/local.properties
+android/key.properties
+ios/
+windows/
+macos/
+
+# Testing
+coverage/
+
+# Misc
+*.log
