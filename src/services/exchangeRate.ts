@@ -13,7 +13,37 @@ const CACHE_KEY_TIMESTAMP = 'rates_timestamp';
 const CACHE_KEY_SOURCE = 'rates_source';
 
 const FRANKFURTER_API = 'https://api.frankfurter.dev/v2';
-const TARGET_CURRENCIES = ['USD', 'GBP', 'CHF', 'CAD', 'JPY', 'AUD'];
+const COINGECKO_API = 'https://api.coingecko.com/api/v3/simple/price';
+const TARGET_CURRENCIES = ['USD', 'GBP', 'CHF', 'CAD', 'JPY', 'AUD', 'SEK', 'NOK', 'CNY'];
+const CRYPTO_IDS: Record<string, string> = {
+  BTC: 'bitcoin',
+  USDC: 'usd-coin',
+  USDP: 'paxos-standard'
+};
+
+async function fetchCryptoRates(): Promise<ExchangeRates> {
+  const ids = Object.values(CRYPTO_IDS).join(',');
+  const response = await fetch(`${COINGECKO_API}?ids=${ids}&vs_currencies=eur`, {
+    headers: { 'Accept': 'application/json' },
+    cache: 'no-store'
+  });
+
+  if (!response.ok) {
+    throw new Error(`CoinGecko API error: ${response.status}`);
+  }
+
+  const data = await response.json();
+  const rates: ExchangeRates = {};
+
+  Object.entries(CRYPTO_IDS).forEach(([code, id]) => {
+    const priceInEur = data?.[id]?.eur;
+    if (typeof priceInEur === 'number' && priceInEur > 0) {
+      rates[code] = 1 / priceInEur;
+    }
+  });
+
+  return rates;
+}
 
 export async function fetchExchangeRates(): Promise<RateData> {
   const baseCurrency = 'EUR';
@@ -50,6 +80,13 @@ export async function fetchExchangeRates(): Promise<RateData> {
     const missingCurrencies = TARGET_CURRENCIES.filter(c => !(c in rates));
     if (missingCurrencies.length > 0) {
       throw new Error(`Missing currencies in response: ${missingCurrencies.join(', ')}`);
+    }
+
+    try {
+      const cryptoRates = await fetchCryptoRates();
+      Object.assign(rates, cryptoRates);
+    } catch (error) {
+      console.error('Crypto rates fetch failed:', error);
     }
 
     return {

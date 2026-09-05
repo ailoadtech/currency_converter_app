@@ -20,6 +20,12 @@ A simple, ad-free currency converter app for Android that displays live exchange
 - CAD (Canadian Dollar)
 - JPY (Japanese Yen)
 - AUD (Australian Dollar)
+- SEK (Swedish Krona)
+- NOK (Norwegian Krone)
+- CNY (Chinese Yuan)
+- BTC (Bitcoin)
+- USDC (USDC)
+- USDP (USDP Stablecoin)
 
 ## Screenshot
 
@@ -35,7 +41,7 @@ A simple, ad-free currency converter app for Android that displays live exchange
 
 ## Data Source
 
-Rates are provided by [Frankfurter](https://github.com/fawazahmed0/currency-api) using European Central Bank reference data. Updates once daily (weekdays ~16:00 CET).
+Rates are provided by [Frankfurter](https://github.com/fawazahmed0/currency-api) using European Central Bank reference data (fiat currencies) and CoinGecko (crypto currencies). Updates once daily (weekdays ~16:00 CET) for fiat, real-time for crypto.
 
 ## Build
 

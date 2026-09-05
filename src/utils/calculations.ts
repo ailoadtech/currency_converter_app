@@ -12,7 +12,13 @@ export const CURRENCIES: CurrencyRate[] = [
   { code: 'CHF', flag: '🇨🇭', name: 'Swiss Franc', rate: 0.9618 },
   { code: 'CAD', flag: '🇨🇦', name: 'Canadian Dollar', rate: 1.4721 },
   { code: 'JPY', flag: '🇯🇵', name: 'Japanese Yen', rate: 162.34 },
-  { code: 'AUD', flag: '🇦🇺', name: 'Australian Dollar', rate: 1.6289 }
+  { code: 'AUD', flag: '🇦🇺', name: 'Australian Dollar', rate: 1.6289 },
+  { code: 'SEK', flag: '🇸🇪', name: 'Swedish Krona', rate: 11.1005 },
+  { code: 'NOK', flag: '🇳🇴', name: 'Norwegian Krone', rate: 10.8035 },
+  { code: 'CNY', flag: '🇨🇳', name: 'Chinese Yuan', rate: 7.7994 },
+  { code: 'BTC', flag: '🪙', name: 'Bitcoin', rate: 0.00001461 },
+  { code: 'USDC', flag: '💵', name: 'USDC', rate: 1.1615 },
+  { code: 'USDP', flag: '💰', name: 'USDP Stablecoin', rate: 1.1502 }
 ];
 
 export function formatRate(rate: number, forDisplay: boolean = true): string {
