@@ -1,34 +1,45 @@
 import type { FC } from 'react';
+import { CalculatorButton } from './CalculatorButton';
 
 interface TimestampHeaderProps {
   date: string;
   time: string;
   onReload: () => void;
   isLoading: boolean;
+  /** Opens the calculator app that is installed on the device. */
+  onOpenCalculator?: () => void;
 }
 
-export const TimestampHeader: FC<TimestampHeaderProps> = ({ date, time, onReload, isLoading }) => {
+export const TimestampHeader: FC<TimestampHeaderProps> = ({
+  date,
+  time,
+  onReload,
+  isLoading,
+  onOpenCalculator
+}) => {
   return (
     <div className="timestamp-container" style={{ justifyContent: 'space-between' }}>
       <span>Updated: {date} {time}</span>
-      <button
-        onClick={onReload}
-        disabled={isLoading}
-        style={{
-          background: 'none',
-          border: 'none',
-          color: 'var(--accent)',
-          cursor: isLoading ? 'not-allowed' : 'pointer',
-          padding: '8px',
-          borderRadius: '50%',
-          display: 'flex',
-          alignItems: 'center',
-          opacity: isLoading ? 0.6 : 1,
-          transition: 'transform 0.2s ease'
-        }}
-        aria-label="Refresh exchange rates"
-      >
-        {isLoading ? (
+      <div className="timestamp-actions">
+        <CalculatorButton onOpen={onOpenCalculator} />
+        <button
+          onClick={onReload}
+          disabled={isLoading}
+          style={{
+            background: 'none',
+            border: 'none',
+            color: 'var(--accent)',
+            cursor: isLoading ? 'not-allowed' : 'pointer',
+            padding: '8px',
+            borderRadius: '50%',
+            display: 'flex',
+            alignItems: 'center',
+            opacity: isLoading ? 0.6 : 1,
+            transition: 'transform 0.2s ease'
+          }}
+          aria-label="Refresh exchange rates"
+        >
+          {isLoading ? (
           <svg
             className="spinner"
             viewBox="0 0 24 24"
@@ -67,9 +78,10 @@ export const TimestampHeader: FC<TimestampHeaderProps> = ({ date, time, onReload
               strokeLinecap="round"
               strokeLinejoin="round"
             />
-          </svg>
-        )}
-      </button>
+            </svg>
+          )}
+        </button>
+      </div>
     </div>
   );
 };

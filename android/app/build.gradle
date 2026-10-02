@@ -52,3 +52,11 @@ try {
 } catch(Exception e) {
     logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")
 }
+
+// Always name the output APK "currency.apk" (debug and release),
+// so the artifact path stays the same for every build.
+android.applicationVariants.all { variant ->
+    variant.outputs.all { output ->
+        output.outputFileName = "currency.apk"
+    }
+}

@@ -35,6 +35,36 @@
         </provider>
     </application>
 
+    <!-- Needed on Android 11+ (API 30+) to resolve the calculator apps -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.CALCULATOR" />
+        </intent>
+        <intent>
+            <action android:name="com.android.calculator.action.CALCULATOR" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="market" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <package android:name="com.google.android.calculator" />
+        <package android:name="com.android.calculator2" />
+        <package android:name="com.sec.android.app.popupcalculator" />
+        <package android:name="com.samsung.android.calculator" />
+        <package android:name="com.miui.calculator" />
+        <package android:name="com.huawei.calculator" />
+        <package android:name="com.hihonor.calculator" />
+        <package android:name="com.coloros.calculator" />
+        <package android:name="com.oneplus.calculator" />
+        <package android:name="com.vivo.calculator" />
+        <package android:name="com.iqoo.calculator" />
+        <package android:name="com.transsion.calculator" />
+    </queries>
+
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />

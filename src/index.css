@@ -76,6 +76,65 @@ body {
   font-size: 14px;
 }
 
+.timestamp-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.calculator-btn {
+  background: none;
+  border: none;
+  color: var(--accent);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.calculator-btn:hover {
+  background: var(--row-bg);
+  transform: scale(1.1);
+}
+
+.calculator-btn:active {
+  transform: scale(0.95);
+}
+
+.calculator-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.calculator-btn-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.calculator-feedback {
+  position: absolute;
+  top: 130%;
+  right: 0;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  padding: 4px 8px;
+  border-radius: 8px;
+  color: var(--text-primary);
+  background: var(--bg-secondary);
+  border: 1px solid var(--row-bg);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+  z-index: 20;
+}
+
 .reload-btn {
   background: none;
   border: none;
@@ -235,5 +294,13 @@ body {
 
   .currency-rate {
     font-size: 20px;
+  }
+
+  .currency-row {
+    gap: 8px;
+  }
+
+  .calculator-btn {
+    padding: 4px;
   }
 }

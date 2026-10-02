@@ -1,6 +1,7 @@
 import type { FC } from 'react';
 import { useRef } from 'react';
 import { CurrencyRate } from '../utils/calculations';
+import { CalculatorButton } from './CalculatorButton';
 
 interface CurrencyRowProps {
   currency: CurrencyRate;
@@ -10,6 +11,8 @@ interface CurrencyRowProps {
   onEditStart: (code: string) => void;
   onEditEnd: () => void;
   hintText: string;
+  /** Opens the device calculator with this row's value. */
+  onOpenCalculator: (code: string, amount: number) => void;
 }
 
 export const CurrencyRow: FC<CurrencyRowProps> = ({
@@ -19,7 +22,8 @@ export const CurrencyRow: FC<CurrencyRowProps> = ({
   onEdit,
   onEditStart,
   onEditEnd,
-  hintText
+  hintText,
+  onOpenCalculator
 }) => {
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -54,7 +58,7 @@ export const CurrencyRow: FC<CurrencyRowProps> = ({
         </div>
         <div className="currency-hint">{hintText}</div>
       </div>
-      <div style={{ display: 'flex', alignItems: 'center' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
         {isEditing ? (
           <input
             ref={inputRef}
@@ -90,6 +94,13 @@ export const CurrencyRow: FC<CurrencyRowProps> = ({
           >
             {rate.toFixed(2)}
           </div>
+        )}
+        {!isEditing && (
+          <CalculatorButton
+            amount={rate}
+            currencyCode={currency.code}
+            onOpen={() => onOpenCalculator(currency.code, rate)}
+          />
         )}
       </div>
     </div>

@@ -4,6 +4,7 @@ import { TimestampHeader } from './components/TimestampHeader';
 import { SplashScreen } from './components/SplashScreen';
 import { CURRENCIES, calculateConversion, formatRate, generateConversionHint } from './utils/calculations';
 import { fetchExchangeRates, getCachedRates, isCacheValid, cacheRates, formatDate, formatTime, type RateData } from './services/exchangeRate';
+import { openDeviceCalculator, openBrowserCalculator, isNativePlatform, toCalculatorValue } from './services/appLauncher';
 import './index.css';
 
 const BASE_CURRENCY = 'EUR';
@@ -104,6 +105,26 @@ function App() {
     setIsDarkMode(prev => !prev);
   };
 
+  /**
+   * Opens the calculator that is installed on the device.
+   * When a value is given it is copied to the clipboard first, so the user can
+   * paste it into the calculator app.
+   */
+  const handleOpenCalculator = useCallback((amount?: number) => {
+    if (isNativePlatform()) {
+      void openDeviceCalculator(amount);
+      return;
+    }
+
+    openBrowserCalculator(amount);
+  }, []);
+
+  /** Calculator button behind a currency value. */
+  const handleOpenCalculatorFor = useCallback((code: string, amount: number) => {
+    console.info(`Copying ${code} ${toCalculatorValue(amount)} and opening the calculator`);
+    handleOpenCalculator(amount);
+  }, [handleOpenCalculator]);
+
   const hintMap = generateConversionHint(baseRates, BASE_CURRENCY);
 
   if (showSplash) {
@@ -134,7 +155,13 @@ function App() {
 
       {error && <div className="error-message">{error}</div>}
 
-      <TimestampHeader date={date} time={time} onReload={handleReload} isLoading={isLoading} />
+      <TimestampHeader
+        date={date}
+        time={time}
+        onReload={handleReload}
+        isLoading={isLoading}
+        onOpenCalculator={handleOpenCalculator}
+      />
 
       <div className="currency-list">
         {CURRENCIES.map(currency => (
@@ -146,6 +173,7 @@ function App() {
             onEdit={handleEdit}
             onEditStart={handleEditStart}
             onEditEnd={handleEditEnd}
+            onOpenCalculator={handleOpenCalculatorFor}
             hintText={hintMap[currency.code] || `1 ${BASE_CURRENCY} = ${formatRate(baseRates[currency.code] || currency.rate)} ${currency.code}`}
           />
         ))}
