@@ -16,6 +16,7 @@ export const CURRENCIES: CurrencyRate[] = [
   { code: 'SEK', flag: '🇸🇪', name: 'Swedish Krona', rate: 11.1005 },
   { code: 'NOK', flag: '🇳🇴', name: 'Norwegian Krone', rate: 10.8035 },
   { code: 'CNY', flag: '🇨🇳', name: 'Chinese Yuan', rate: 7.7994 },
+  { code: 'HKD', flag: '🇭🇰', name: 'Hong Kong Dollar', rate: 8.6221 },
   { code: 'BTC', flag: '🪙', name: 'Bitcoin', rate: 0.00001461 },
   { code: 'USDC', flag: '💵', name: 'USDC', rate: 1.1615 },
   { code: 'USDP', flag: '💰', name: 'USDP Stablecoin', rate: 1.1502 }

@@ -25,6 +25,7 @@ A simple, ad-free currency converter app for Android that displays live exchange
 - SEK (Swedish Krona)
 - NOK (Norwegian Krone)
 - CNY (Chinese Yuan)
+- HKD (Hong Kong Dollar)
 - BTC (Bitcoin)
 - USDC (USDC)
 - USDP (USDP Stablecoin)

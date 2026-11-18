@@ -14,7 +14,7 @@ const CACHE_KEY_SOURCE = 'rates_source';
 
 const FRANKFURTER_API = 'https://api.frankfurter.dev/v2';
 const COINGECKO_API = 'https://api.coingecko.com/api/v3/simple/price';
-const TARGET_CURRENCIES = ['USD', 'GBP', 'CHF', 'CAD', 'JPY', 'AUD', 'SEK', 'NOK', 'CNY'];
+const TARGET_CURRENCIES = ['USD', 'GBP', 'CHF', 'CAD', 'JPY', 'AUD', 'SEK', 'NOK', 'CNY', 'HKD'];
 const CRYPTO_IDS: Record<string, string> = {
   BTC: 'bitcoin',
   USDC: 'usd-coin',
